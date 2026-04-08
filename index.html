@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSI Art Generator | RMS Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #111111;
+            --bg-card: #0d0d0d;
+            --border-color: #1a1a1a;
+            --border-glow: #ff6600;
+            --accent-primary: #ff6600;
+            --accent-secondary: #ff8533;
+            --accent-dim: #331a00;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --text-muted: #444444;
+            --success: #00ff00;
+            --warning: #ffaa00;
+            --danger: #ff0044;
+            --glow-orange: 0 0 20px rgba(255, 102, 0, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 0;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+        
+        .app-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--accent-primary);
+            position: relative;
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid var(--accent-dim);
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            text-shadow: 0 0 30px rgba(255, 102, 0, 0.3);
+            position: relative;
+        }
+        
+        .title-underline {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            margin: 15px auto;
+        }
+        
+        .subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--text-muted);
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        
+        .brand-tag {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 25px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .brand-tag::before {
+            content: '◆';
+            margin-right: 10px;
+            color: var(--accent-primary);
+        }
+        
+        .brand-tag::after {
+            content: '◆';
+            margin-left: 10px;
+            color: var(--accent-primary);
+        }
+        
+        /* Grid overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255,102,0,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,102,0,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 18px 24px;
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            border: none;
+            border-right: 1px solid var(--border-color);
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .tab-btn:last-child {
+            border-right: none;
+        }
+        
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .tab-btn:hover {
+            color: var(--text-secondary);
+            background: var(--bg-tertiary);
+        }
+        
+        .tab-btn.active {
+            color: var(--accent-primary);
+            background: var(--bg-primary);
+        }
+        
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Panels */
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent-primary);
+            opacity: 0.5;
+        }
+        
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .panel-title span {
+            color: var(--accent-primary);
+        }
+        
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tool-group label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Buttons */
+        button {
+            padding: 10px 20px;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+        
+        button:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        button.primary {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-color: var(--accent-primary);
+            font-weight: bold;
+        }
+        
+        button.primary:hover {
+            background: var(--accent-secondary);
+            border-color: var(--accent-secondary);
+            box-shadow: var(--glow-orange);
+        }
+        
+        /* Inputs */
+        input[type="text"],
+        input[type="number"],
+        select {
+            padding: 10px 14px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 120px;
+            height: 2px;
+            background: var(--border-color);
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: var(--accent-primary);
+            cursor: pointer;
+        }
+        
+        input[type="file"] {
+            padding: 12px;
+            background: var(--bg-primary);
+            border: 1px dashed var(--border-color);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+        }
+        
+        input[type="file"]:hover {
+            border-color: var(--accent-primary);
+        }
+        
+        textarea {
+            width: 100%;
+            height: 180px;
+            background: var(--bg-primary);
+            color: var(--accent-primary);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        /* Color Palette */
+        .color-palette {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+        
+        .color-btn {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .color-btn:hover {
+            transform: scale(1.2);
+            z-index: 1;
+        }
+        
+        .color-btn.selected {
+            border-color: var(--text-primary);
+            box-shadow: 0 0 8px currentColor;
+        }
+        
+        /* Character Palette */
+        .char-palette {
+            display: flex;
+            gap: 2px;
+            flex-wrap: wrap;
+            max-width: 480px;
+        }
+        
+        .char-btn {
+            width: 22px;
+            height: 22px;
+            background: var(--bg-primary);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            transition: all 0.2s ease;
+        }
+        
+        .char-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        
+        .char-btn.selected {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+        
+        /* Canvas */
+        .canvas-wrapper {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            overflow: auto;
+            max-height: 450px;
+            position: relative;
+        }
+        
+        #ansiCanvas {
+            display: grid;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            line-height: 1;
+            user-select: none;
+        }
+        
+        .cell {
+            width: 9px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: crosshair;
+        }
+        
+        .cell:hover {
+            outline: 1px solid var(--accent-primary);
+        }
+        
+        /* Drawing Tools */
+        .drawing-tools {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .tool-btn {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .tool-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+        
+        /* Preview Grid */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .preview-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            min-height: 200px;
+        }
+        
+        .preview-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        #originalImage {
+            max-width: 100%;
+            max-height: 280px;
+            display: block;
+        }
+        
+        #imageAnsiOutput {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 5px;
+            line-height: 1;
+            white-space: pre;
+            overflow: auto;
+            max-height: 350px;
+        }
+        
+        /* Banner */
+        .banner-input {
+            width: 100%;
+            padding: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            text-align: center;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .banner-input:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+        }
+        
+        .banner-input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        #bannerOutput {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            line-height: 1.1;
+            white-space: pre;
+            padding: 20px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            color: var(--accent-primary);
+        }
+        
+        /* PNG Settings */
+        .png-settings {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .png-settings label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Checkbox */
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .checkbox-label input[type="checkbox"] {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+        
+        .checkbox-label input[type="checkbox"]:checked {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+        
+        .checkbox-label input[type="checkbox"]:checked::after {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-primary);
+            font-size: 11px;
+            font-weight: bold;
+            height: 100%;
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .status-bar span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-indicator {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 70%;
+            overflow: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-primary);
+            padding: 25px;
+            position: relative;
+        }
+        
+        .modal-content img {
+            max-width: 100%;
+            image-rendering: pixelated;
+        }
+        
+        .modal-label {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--bg-card);
+            padding: 0 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            color: var(--accent-primary);
+            letter-spacing: 2px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 32px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent-primary);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+        
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--accent-primary);
+        }
+        
+        .footer-divider {
+            width: 30px;
+            height: 1px;
+            background: var(--border-color);
+        }
+        
+        .footer-text {
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .footer-meta {
+            margin-top: 20px;
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-primary);
+            border-left: 3px solid var(--accent-primary);
+            padding: 15px 25px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--accent-primary);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Hidden */
+        #hiddenCanvas, #exportCanvas {
+            display: none;
+        }
+        
+        .output-section {
+            margin-top: 12px;
+        }
+        
+        /* Version */
+        .version-tag {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            opacity: 0.5;
+        }
+        
+        /* Scanline effect for header */
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.1) 2px,
+                rgba(0, 0, 0, 0.1) 4px
+            );
+            pointer-events: none;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    <div class="version-tag">v2.0 // RMS</div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">▣</div>
+                <h1>ANSI ART GENERATOR</h1>
+            </div>
+            <div class="title-underline"></div>
+            <p class="subtitle">Terminal Art Creation Suite</p>
+            <div class="brand-tag">RMS Development</div>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('editor')">Editor</button>
+            <button class="tab-btn" onclick="switchTab('image')">Image Convert</button>
+            <button class="tab-btn" onclick="switchTab('banner')">Text Banner</button>
+        </div>
+        
+        <!-- EDITOR TAB -->
+        <div id="editor-tab" class="tab-content active">
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Configuration</div>
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <label>Size:</label>
+                        <input type="number" id="canvasWidth" value="80" min="10" max="200" style="width:55px">
+                        <span style="color:var(--text-muted)">×</span>
+                        <input type="number" id="canvasHeight" value="24" min="5" max="100" style="width:55px">
+                        <button onclick="resizeCanvas()">Apply</button>
+                    </div>
+                    
+                    <div class="tool-group drawing-tools">
+                        <button class="tool-btn active" onclick="setTool('draw')" title="Draw" id="tool-draw">✏</button>
+                        <button class="tool-btn" onclick="setTool('fill')" title="Fill" id="tool-fill">◧</button>
+                        <button class="tool-btn" onclick="setTool('line')" title="Line" id="tool-line">╱</button>
+                        <button class="tool-btn" onclick="setTool('rect')" title="Rect" id="tool-rect">□</button>
+                        <button class="tool-btn" onclick="setTool('pick')" title="Pick" id="tool-pick">◉</button>
+                        <button class="tool-btn" onclick="setTool('erase')" title="Erase" id="tool-erase">✕</button>
+                    </div>
+                    
+                    <div class="tool-group">
+                        <button onclick="editorUndo()">Undo</button>
+                        <button onclick="editorRedo()">Redo</button>
+                        <button onclick="clearCanvas()">Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Colors</div>
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <label>FG:</label>
+                        <div class="color-palette" id="fgPalette"></div>
+                    </div>
+                    <div class="tool-group">
+                        <label>BG:</label>
+                        <div class="color-palette" id="bgPalette"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Characters</div>
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <div class="char-palette" id="charPalette"></div>
+                    </div>
+                    <div class="tool-group">
+                        <label>Custom:</label>
+                        <input type="text" id="customChar" maxlength="1" style="width:40px;text-align:center">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Canvas</div>
+                <div class="canvas-wrapper">
+                    <div id="ansiCanvas"></div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Export</div>
+                <div class="toolbar">
+                    <button onclick="exportEditorANSI()">ANSI</button>
+                    <button onclick="exportEditorHTML()">HTML</button>
+                    <button onclick="exportEditorText()">TXT</button>
+                    <button onclick="copyEditorOutput()">Copy</button>
+                    <button onclick="downloadEditorFile('ans')">Save .ANS</button>
+                    <button class="primary" onclick="exportEditorPNG()">Export PNG</button>
+                </div>
+                <div class="png-settings">
+                    <label>Scale:</label>
+                    <select id="editorPngScale">
+                        <option value="1">1x</option>
+                        <option value="2" selected>2x</option>
+                        <option value="3">3x</option>
+                        <option value="4">4x</option>
+                    </select>
+                    <label>Font:</label>
+                    <select id="editorFontSize">
+                        <option value="10">10px</option>
+                        <option value="12">12px</option>
+                        <option value="14" selected>14px</option>
+                        <option value="16">16px</option>
+                    </select>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editorScanlines">
+                        Scanlines
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editorGlow">
+                        Glow
+                    </label>
+                </div>
+                <div class="output-section">
+                    <textarea id="editorOutput" readonly placeholder="// Export output..."></textarea>
+                </div>
+            </div>
+            
+            <div class="status-bar">
+                <span><div class="status-indicator"></div> System Ready</span>
+                <span id="canvasSizeStatus">80 × 24</span>
+                <span id="cursorPos">X:0 Y:0</span>
+                <span id="currentTool">Tool: Draw</span>
+            </div>
+        </div>
+        
+        <!-- IMAGE TAB -->
+        <div id="image-tab" class="tab-content">
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Source Image</div>
+                <div class="toolbar">
+                    <input type="file" id="imageInput" accept="image/*">
+                    <div class="tool-group">
+                        <label>Width:</label>
+                        <input type="range" id="imageWidth" min="20" max="200" value="80">
+                        <span id="imageWidthVal" style="color:var(--accent-primary);min-width:30px">80</span>
+                    </div>
+                    <div class="tool-group">
+                        <label>Charset:</label>
+                        <select id="imageCharSet">
+                            <option value="blocks">Blocks</option>
+                            <option value="ascii">ASCII</option>
+                            <option value="detailed">Detailed</option>
+                            <option value="minimal">Minimal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="toolbar" style="margin-top:12px">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="imageColor" checked>
+                        Color
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="imageInvert">
+                        Invert
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="imageDither">
+                        Dither
+                    </label>
+                    <button class="primary" onclick="convertImage()">Convert</button>
+                </div>
+            </div>
+            
+            <div class="preview-grid">
+                <div class="preview-box">
+                    <h3>Original</h3>
+                    <img id="originalImage" alt="">
+                </div>
+                <div class="preview-box">
+                    <h3>Output</h3>
+                    <div id="imageAnsiOutput"></div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Export</div>
+                <div class="toolbar">
+                    <button onclick="copyImageOutput()">Copy</button>
+                    <button onclick="downloadImageFile()">Save .ANS</button>
+                    <button class="primary" onclick="exportImagePNG()">Export PNG</button>
+                </div>
+                <div class="png-settings">
+                    <label>Scale:</label>
+                    <select id="imagePngScale">
+                        <option value="1">1x</option>
+                        <option value="2" selected>2x</option>
+                        <option value="3">3x</option>
+                    </select>
+                    <label>Font:</label>
+                    <select id="imageFontSize">
+                        <option value="6">6px</option>
+                        <option value="8" selected>8px</option>
+                        <option value="10">10px</option>
+                    </select>
+                </div>
+                <div class="output-section">
+                    <textarea id="imageTextOutput" readonly placeholder="// Converted output..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BANNER TAB -->
+        <div id="banner-tab" class="tab-content">
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Text Input</div>
+                <input type="text" class="banner-input" id="bannerInput" placeholder="ENTER TEXT" value="RMS DEV" maxlength="12">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <label>Font:</label>
+                        <select id="bannerFont">
+                            <option value="block">Block</option>
+                            <option value="small">Small</option>
+                        </select>
+                    </div>
+                    <div class="tool-group">
+                        <label>Color:</label>
+                        <div class="color-palette" id="bannerColorPalette"></div>
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="bannerGradient">
+                        Rainbow
+                    </label>
+                    <button class="primary" onclick="generateBanner()">Generate</button>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Preview</div>
+                <div id="bannerOutput"></div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title"><span>//</span> Export</div>
+                <div class="toolbar">
+                    <button onclick="copyBannerOutput()">Copy</button>
+                    <button onclick="downloadBannerFile()">Save .ANS</button>
+                    <button class="primary" onclick="exportBannerPNG()">Export PNG</button>
+                </div>
+                <div class="png-settings">
+                    <label>Scale:</label>
+                    <select id="bannerPngScale">
+                        <option value="2">2x</option>
+                        <option value="3" selected>3x</option>
+                        <option value="4">4x</option>
+                    </select>
+                    <label>Font:</label>
+                    <select id="bannerFontSize">
+                        <option value="14">14px</option>
+                        <option value="16" selected>16px</option>
+                        <option value="20">20px</option>
+                    </select>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="bannerScanlines">
+                        CRT
+                    </label>
+                </div>
+                <div class="output-section">
+                    <textarea id="bannerTextOutput" readonly></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-brand">
+                <div class="footer-divider"></div>
+                <div class="footer-logo">RMS DEVELOPMENT</div>
+                <div class="footer-divider"></div>
+            </div>
+            <div class="footer-text">ANSI Art Generator</div>
+            <div class="footer-meta">© 2026 All Rights Reserved</div>
+        </footer>
+    </div>
+    
+    <canvas id="hiddenCanvas"></canvas>
+    <canvas id="exportCanvas"></canvas>
+    
+    <div class="modal" id="pngModal">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        <div class="modal-content">
+            <div class="modal-label">PNG Preview</div>
+            <img id="pngPreview" alt="">
+        </div>
+        <div class="modal-buttons">
+            <button class="primary" onclick="downloadPreviewedPNG()">Download PNG</button>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const ANSI_COLORS = [
+            { name: 'Black', hex: '#000000', r: 0, g: 0, b: 0 },
+            { name: 'Red', hex: '#aa0000', r: 170, g: 0, b: 0 },
+            { name: 'Green', hex: '#00aa00', r: 0, g: 170, b: 0 },
+            { name: 'Yellow', hex: '#aa5500', r: 170, g: 85, b: 0 },
+            { name: 'Blue', hex: '#0000aa', r: 0, g: 0, b: 170 },
+            { name: 'Magenta', hex: '#aa00aa', r: 170, g: 0, b: 170 },
+            { name: 'Cyan', hex: '#00aaaa', r: 0, g: 170, b: 170 },
+            { name: 'White', hex: '#aaaaaa', r: 170, g: 170, b: 170 },
+            { name: 'Gray', hex: '#555555', r: 85, g: 85, b: 85 },
+            { name: 'LRed', hex: '#ff5555', r: 255, g: 85, b: 85 },
+            { name: 'LGreen', hex: '#55ff55', r: 85, g: 255, b: 85 },
+            { name: 'LYellow', hex: '#ffff55', r: 255, g: 255, b: 85 },
+            { name: 'LBlue', hex: '#5555ff', r: 85, g: 85, b: 255 },
+            { name: 'LMagenta', hex: '#ff55ff', r: 255, g: 85, b: 255 },
+            { name: 'LCyan', hex: '#55ffff', r: 85, g: 255, b: 255 },
+            { name: 'White', hex: '#ffffff', r: 255, g: 255, b: 255 }
+        ];
+        
+        const CHARACTERS = [
+            ' ', '█', '▓', '▒', '░', '▄', '▀', '▌', '▐', '■',
+            '●', '○', '◘', '◙', '♠', '♣', '♥', '♦', '★', '☆',
+            '◄', '►', '▲', '▼', '│', '─', '┌', '┐', '└', '┘',
+            '├', '┤', '┬', '┴', '┼', '═', '║', '╔', '╗', '╚',
+            '╝', '╠', '╣', '╦', '╩', '╬', '#', '@', '*', '+'
+        ];
+        
+        const CHAR_SETS = {
+            blocks: ' ░▒▓█',
+            ascii: ' .:-=+*#%@',
+            detailed: ' .,:;i1tfLCG08@',
+            minimal: ' .oO@'
+        };
+        
+        let editorState = {
+            width: 80, height: 24, grid: [],
+            selectedFg: 7, selectedBg: 0, selectedChar: '█',
+            currentTool: 'draw', isDrawing: false,
+            startX: 0, startY: 0,
+            undoStack: [], redoStack: []
+        };
+        
+        let imageState = { data: null };
+        let currentPngData = null;
+        let currentPngName = 'ansi-art.png';
+        
+        const FONTS = {
+            block: {
+                height: 6,
+                chars: {
+                    'A': ['  ███  ', ' █   █ ', '███████', '█     █', '█     █', '       '],
+                    'B': ['██████ ', '█     █', '██████ ', '█     █', '██████ ', '       '],
+                    'C': [' █████ ', '█      ', '█      ', '█      ', ' █████ ', '       '],
+                    'D': ['██████ ', '█     █', '█     █', '█     █', '██████ ', '       '],
+                    'E': ['███████', '█      ', '█████  ', '█      ', '███████', '       '],
+                    'F': ['███████', '█      ', '█████  ', '█      ', '█      ', '       '],
+                    'G': [' █████ ', '█      ', '█  ████', '█     █', ' █████ ', '       '],
+                    'H': ['█     █', '█     █', '███████', '█     █', '█     █', '       '],
+                    'I': ['███████', '   █   ', '   █   ', '   █   ', '███████', '       '],
+                    'J': ['███████', '     █ ', '     █ ', '█    █ ', ' ████  ', '       '],
+                    'K': ['█    █ ', '█   █  ', '████   ', '█   █  ', '█    █ ', '       '],
+                    'L': ['█      ', '█      ', '█      ', '█      ', '███████', '       '],
+                    'M': ['█     █', '██   ██', '█ █ █ █', '█  █  █', '█     █', '       '],
+                    'N': ['█     █', '██    █', '█ █   █', '█  █  █', '█   ██ ', '       '],
+                    'O': [' █████ ', '█     █', '█     █', '█     █', ' █████ ', '       '],
+                    'P': ['██████ ', '█     █', '██████ ', '█      ', '█      ', '       '],
+                    'Q': [' █████ ', '█     █', '█   █ █', '█    █ ', ' ████ █', '       '],
+                    'R': ['██████ ', '█     █', '██████ ', '█   █  ', '█    █ ', '       '],
+                    'S': [' █████ ', '█      ', ' █████ ', '      █', '██████ ', '       '],
+                    'T': ['███████', '   █   ', '   █   ', '   █   ', '   █   ', '       '],
+                    'U': ['█     █', '█     █', '█     █', '█     █', ' █████ ', '       '],
+                    'V': ['█     █', '█     █', ' █   █ ', '  █ █  ', '   █   ', '       '],
+                    'W': ['█     █', '█  █  █', '█ █ █ █', '██   ██', '█     █', '       '],
+                    'X': ['█     █', ' █   █ ', '  ███  ', ' █   █ ', '█     █', '       '],
+                    'Y': ['█     █', ' █   █ ', '  ███  ', '   █   ', '   █   ', '       '],
+                    'Z': ['███████', '     █ ', '   █   ', ' █     ', '███████', '       '],
+                    ' ': ['       ', '       ', '       ', '       ', '       ', '       '],
+                    '0': [' █████ ', '█    ██', '█  █  █', '██    █', ' █████ ', '       '],
+                    '1': ['  ██   ', '   █   ', '   █   ', '   █   ', ' █████ ', '       '],
+                    '2': [' █████ ', '      █', ' █████ ', '█      ', '███████', '       '],
+                    '3': ['██████ ', '      █', ' █████ ', '      █', '██████ ', '       '],
+                    '4': ['█     █', '█     █', '███████', '      █', '      █', '       '],
+                    '5': ['███████', '█      ', '██████ ', '      █', '██████ ', '       '],
+                    '6': [' █████ ', '█      ', '██████ ', '█     █', ' █████ ', '       '],
+                    '7': ['███████', '     █ ', '    █  ', '   █   ', '  █    ', '       '],
+                    '8': [' █████ ', '█     █', ' █████ ', '█     █', ' █████ ', '       '],
+                    '9': [' █████ ', '█     █', ' ██████', '      █', ' █████ ', '       '],
+                    '-': ['       ', '       ', ' █████ ', '       ', '       ', '       '],
+                    '.': ['       ', '       ', '       ', '       ', '   █   ', '       '],
+                    '!': ['   █   ', '   █   ', '   █   ', '       ', '   █   ', '       ']
+                }
+            }
+        };
+        
+        FONTS.small = { height: 4, chars: {} };
+        for (let c in FONTS.block.chars) {
+            FONTS.small.chars[c] = [
+                FONTS.block.chars[c][0],
+                FONTS.block.chars[c][2],
+                FONTS.block.chars[c][4],
+                '       '
+            ];
+        }
+        
+        let bannerColor = 10;
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+        
+        function initEditor() {
+            createColorPalettes();
+            createCharPalette();
+            createCanvas();
+            setupEditorEvents();
+        }
+        
+        function createColorPalettes() {
+            ['fgPalette', 'bgPalette', 'bannerColorPalette'].forEach((id, pIdx) => {
+                const palette = document.getElementById(id);
+                ANSI_COLORS.forEach((color, i) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'color-btn';
+                    if ((pIdx === 0 && i === editorState.selectedFg) ||
+                        (pIdx === 1 && i === editorState.selectedBg) ||
+                        (pIdx === 2 && i === bannerColor)) {
+                        btn.classList.add('selected');
+                    }
+                    btn.style.backgroundColor = color.hex;
+                    btn.title = color.name;
+                    btn.onclick = () => {
+                        if (pIdx === 0) selectFgColor(i);
+                        else if (pIdx === 1) selectBgColor(i);
+                        else selectBannerColor(i);
+                    };
+                    palette.appendChild(btn);
+                });
+            });
+        }
+        
+        function createCharPalette() {
+            const palette = document.getElementById('charPalette');
+            CHARACTERS.forEach(char => {
+                const btn = document.createElement('button');
+                btn.className = 'char-btn' + (char === editorState.selectedChar ? ' selected' : '');
+                btn.textContent = char;
+                btn.onclick = () => selectChar(char);
+                palette.appendChild(btn);
+            });
+        }
+        
+        function createCanvas() {
+            const canvas = document.getElementById('ansiCanvas');
+            canvas.innerHTML = '';
+            canvas.style.gridTemplateColumns = `repeat(${editorState.width}, 9px)`;
+            editorState.grid = [];
+            
+            for (let y = 0; y < editorState.height; y++) {
+                editorState.grid[y] = [];
+                for (let x = 0; x < editorState.width; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    cell.textContent = ' ';
+                    cell.style.color = ANSI_COLORS[7].hex;
+                    cell.style.backgroundColor = ANSI_COLORS[0].hex;
+                    canvas.appendChild(cell);
+                    editorState.grid[y][x] = { char: ' ', fg: 7, bg: 0, element: cell };
+                }
+            }
+            document.getElementById('canvasSizeStatus').textContent = `${editorState.width} × ${editorState.height}`;
+            saveEditorState();
+        }
+        
+        function setupEditorEvents() {
+            const canvas = document.getElementById('ansiCanvas');
+            
+            canvas.onmousedown = (e) => {
+                if (e.target.classList.contains('cell')) {
+                    editorState.isDrawing = true;
+                    editorState.startX = +e.target.dataset.x;
+                    editorState.startY = +e.target.dataset.y;
+                    handleCellAction(e.target);
+                }
+            };
+            
+            canvas.onmousemove = (e) => {
+                if (e.target.classList.contains('cell')) {
+                    document.getElementById('cursorPos').textContent = `X:${e.target.dataset.x} Y:${e.target.dataset.y}`;
+                    if (editorState.isDrawing && ['draw', 'erase'].includes(editorState.currentTool)) {
+                        handleCellAction(e.target);
+                    }
+                }
+            };
+            
+            canvas.onmouseup = (e) => {
+                if (editorState.isDrawing && e.target.classList.contains('cell')) {
+                    const endX = +e.target.dataset.x, endY = +e.target.dataset.y;
+                    if (editorState.currentTool === 'line') drawLine(editorState.startX, editorState.startY, endX, endY);
+                    if (editorState.currentTool === 'rect') drawRect(editorState.startX, editorState.startY, endX, endY);
+                }
+            };
+            
+            document.onmouseup = () => {
+                if (editorState.isDrawing) { editorState.isDrawing = false; saveEditorState(); }
+            };
+            
+            document.getElementById('customChar').oninput = (e) => { if (e.target.value) selectChar(e.target.value); };
+        }
+        
+        function handleCellAction(cell) {
+            const x = +cell.dataset.x, y = +cell.dataset.y;
+            const gc = editorState.grid[y][x];
+            if (editorState.currentTool === 'draw') drawCell(x, y);
+            else if (editorState.currentTool === 'erase') eraseCell(x, y);
+            else if (editorState.currentTool === 'fill') floodFill(x, y, gc.char, gc.fg, gc.bg);
+            else if (editorState.currentTool === 'pick') pickColor(x, y);
+        }
+        
+        function drawCell(x, y) {
+            const c = editorState.grid[y][x];
+            c.char = editorState.selectedChar;
+            c.fg = editorState.selectedFg;
+            c.bg = editorState.selectedBg;
+            c.element.textContent = c.char;
+            c.element.style.color = ANSI_COLORS[c.fg].hex;
+            c.element.style.backgroundColor = ANSI_COLORS[c.bg].hex;
+        }
+        
+        function eraseCell(x, y) {
+            const c = editorState.grid[y][x];
+            c.char = ' '; c.fg = 7; c.bg = 0;
+            c.element.textContent = ' ';
+            c.element.style.color = ANSI_COLORS[7].hex;
+            c.element.style.backgroundColor = ANSI_COLORS[0].hex;
+        }
+        
+        function drawLine(x0, y0, x1, y1) {
+            const dx = Math.abs(x1-x0), dy = Math.abs(y1-y0);
+            const sx = x0<x1?1:-1, sy = y0<y1?1:-1;
+            let err = dx-dy;
+            while (true) {
+                if (x0>=0 && x0<editorState.width && y0>=0 && y0<editorState.height) drawCell(x0,y0);
+                if (x0===x1 && y0===y1) break;
+                const e2 = 2*err;
+                if (e2 > -dy) { err -= dy; x0 += sx; }
+                if (e2 < dx) { err += dx; y0 += sy; }
+            }
+        }
+        
+        function drawRect(x0, y0, x1, y1) {
+            const minX=Math.min(x0,x1), maxX=Math.max(x0,x1);
+            const minY=Math.min(y0,y1), maxY=Math.max(y0,y1);
+            for (let x=minX; x<=maxX; x++) {
+                if (minY>=0 && minY<editorState.height) drawCell(x,minY);
+                if (maxY>=0 && maxY<editorState.height) drawCell(x,maxY);
+            }
+            for (let y=minY; y<=maxY; y++) {
+                if (minX>=0 && minX<editorState.width) drawCell(minX,y);
+                if (maxX>=0 && maxX<editorState.width) drawCell(maxX,y);
+            }
+        }
+        
+        function floodFill(x, y, tc, tf, tb) {
+            if (x<0||x>=editorState.width||y<0||y>=editorState.height) return;
+            const c = editorState.grid[y][x];
+            if (c.char!==tc||c.fg!==tf||c.bg!==tb) return;
+            if (c.char===editorState.selectedChar&&c.fg===editorState.selectedFg&&c.bg===editorState.selectedBg) return;
+            drawCell(x,y);
+            setTimeout(()=>{
+                floodFill(x+1,y,tc,tf,tb);
+                floodFill(x-1,y,tc,tf,tb);
+                floodFill(x,y+1,tc,tf,tb);
+                floodFill(x,y-1,tc,tf,tb);
+            },0);
+        }
+        
+        function pickColor(x, y) {
+            const c = editorState.grid[y][x];
+            selectFgColor(c.fg); selectBgColor(c.bg); selectChar(c.char);
+        }
+        
+        function selectFgColor(i) {
+            editorState.selectedFg = i;
+            document.querySelectorAll('#fgPalette .color-btn').forEach((b,idx)=>b.classList.toggle('selected',idx===i));
+        }
+        
+        function selectBgColor(i) {
+            editorState.selectedBg = i;
+            document.querySelectorAll('#bgPalette .color-btn').forEach((b,idx)=>b.classList.toggle('selected',idx===i));
+        }
+        
+        function selectChar(ch) {
+            editorState.selectedChar = ch;
+            document.querySelectorAll('#charPalette .char-btn').forEach(b=>b.classList.toggle('selected',b.textContent===ch));
+        }
+        
+        function setTool(t) {
+            editorState.currentTool = t;
+            document.querySelectorAll('.tool-btn').forEach(b=>b.classList.remove('active'));
+            document.getElementById('tool-'+t).classList.add('active');
+            document.getElementById('currentTool').textContent = 'Tool: '+t.charAt(0).toUpperCase()+t.slice(1);
+        }
+        
+        function resizeCanvas() {
+            editorState.width = +document.getElementById('canvasWidth').value || 80;
+            editorState.height = +document.getElementById('canvasHeight').value || 24;
+            createCanvas();
+        }
+        
+        function clearCanvas() {
+            for (let y=0;y<editorState.height;y++) for (let x=0;x<editorState.width;x++) eraseCell(x,y);
+            saveEditorState();
+        }
+        
+        function saveEditorState() {
+            const s = editorState.grid.map(r=>r.map(c=>({char:c.char,fg:c.fg,bg:c.bg})));
+            editorState.undoStack.push(JSON.stringify(s));
+            if (editorState.undoStack.length > 50) editorState.undoStack.shift();
+            editorState.redoStack = [];
+        }
+        
+        function editorUndo() {
+            if (editorState.undoStack.length > 1) {
+                editorState.redoStack.push(editorState.undoStack.pop());
+                restoreEditorState(JSON.parse(editorState.undoStack[editorState.undoStack.length-1]));
+            }
+        }
+        
+        function editorRedo() {
+            if (editorState.redoStack.length > 0) {
+                const s = JSON.parse(editorState.redoStack.pop());
+                editorState.undoStack.push(JSON.stringify(s));
+                restoreEditorState(s);
+            }
+        }
+        
+        function restoreEditorState(s) {
+            for (let y=0;y<editorState.height;y++) {
+                for (let x=0;x<editorState.width;x++) {
+                    if (s[y]&&s[y][x]) {
+                        const d=s[y][x], c=editorState.grid[y][x];
+                        c.char=d.char; c.fg=d.fg; c.bg=d.bg;
+                        c.element.textContent=d.char;
+                        c.element.style.color=ANSI_COLORS[d.fg].hex;
+                        c.element.style.backgroundColor=ANSI_COLORS[d.bg].hex;
+                    }
+                }
+            }
+        }
+        
+        function getAnsiCode(i,fg) { return i<8 ? (fg?30:40)+i : (fg?90:100)+(i-8); }
+        
+        function exportEditorANSI() {
+            let o='', lfg=-1, lbg=-1;
+            for (let y=0;y<editorState.height;y++) {
+                for (let x=0;x<editorState.width;x++) {
+                    const c=editorState.grid[y][x];
+                    if (c.fg!==lfg||c.bg!==lbg) {
+                        const codes=[];
+                        if (c.fg!==lfg) codes.push(getAnsiCode(c.fg,true));
+                        if (c.bg!==lbg) codes.push(getAnsiCode(c.bg,false));
+                        if (codes.length) o+=`\x1b[${codes.join(';')}m`;
+                        lfg=c.fg; lbg=c.bg;
+                    }
+                    o+=c.char;
+                }
+                o+='\x1b[0m\n'; lfg=lbg=-1;
+            }
+            document.getElementById('editorOutput').value=o;
+        }
+        
+        function exportEditorHTML() {
+            let h='<pre style="font-family:monospace;line-height:1;background:#000;padding:10px;">';
+            for (let y=0;y<editorState.height;y++) {
+                for (let x=0;x<editorState.width;x++) {
+                    const c=editorState.grid[y][x];
+                    const ch=c.char===' '?'&nbsp;':c.char==='<'?'&lt;':c.char==='>'?'&gt;':c.char==='&'?'&amp;':c.char;
+                    h+=`<span style="color:${ANSI_COLORS[c.fg].hex};background:${ANSI_COLORS[c.bg].hex}">${ch}</span>`;
+                }
+                h+='\n';
+            }
+            h+='</pre>';
+            document.getElementById('editorOutput').value=h;
+        }
+        
+        function exportEditorText() {
+            let t='';
+            for (let y=0;y<editorState.height;y++) {
+                for (let x=0;x<editorState.width;x++) t+=editorState.grid[y][x].char;
+                t+='\n';
+            }
+            document.getElementById('editorOutput').value=t;
+        }
+        
+        function copyEditorOutput() {
+            document.getElementById('editorOutput').select();
+            document.execCommand('copy');
+            showNotification('Copied');
+        }
+        
+        function downloadEditorFile(ext) {
+            exportEditorANSI();
+            downloadTextFile(document.getElementById('editorOutput').value, `ansi-art.${ext}`);
+        }
+        
+        function renderToPNG(data, opts) {
+            const canvas=document.getElementById('exportCanvas'), ctx=canvas.getContext('2d');
+            const fs=opts.fontSize||14, sc=opts.scale||2;
+            const cw=fs*0.6, ch=fs*1.2;
+            const w=data.width*cw*sc, h=data.height*ch*sc;
+            canvas.width=w; canvas.height=h;
+            ctx.scale(sc,sc);
+            ctx.fillStyle='#000'; ctx.fillRect(0,0,w,h);
+            ctx.font=`${fs}px "Share Tech Mono","Courier New",monospace`;
+            ctx.textBaseline='top';
+            
+            for (let y=0;y<data.height;y++) {
+                for (let x=0;x<data.width;x++) {
+                    const c=data.cells[y][x], px=x*cw, py=y*ch;
+                    ctx.fillStyle=ANSI_COLORS[c.bg].hex;
+                    ctx.fillRect(px,py,cw+1,ch+1);
+                    if (c.char!==' ') {
+                        if (opts.glow) { ctx.shadowColor=ANSI_COLORS[c.fg].hex; ctx.shadowBlur=3; }
+                        ctx.fillStyle=ANSI_COLORS[c.fg].hex;
+                        ctx.fillText(c.char,px,py+2);
+                        ctx.shadowBlur=0;
+                    }
+                }
+            }
+            if (opts.scanlines) {
+                ctx.fillStyle='rgba(0,0,0,0.12)';
+                for (let y=0;y<h/sc;y+=2) ctx.fillRect(0,y,w/sc,1);
+            }
+            return canvas.toDataURL('image/png');
+        }
+        
+        function renderTextToPNG(lines,colors,opts) {
+            const canvas=document.getElementById('exportCanvas'), ctx=canvas.getContext('2d');
+            const fs=opts.fontSize||14, sc=opts.scale||2;
+            const cw=fs*0.6, ch=fs*1.2;
+            let maxW=0; lines.forEach(l=>{if(l.length>maxW)maxW=l.length;});
+            const w=maxW*cw*sc, h=lines.length*ch*sc;
+            canvas.width=w; canvas.height=h;
+            ctx.scale(sc,sc);
+            ctx.fillStyle='#000'; ctx.fillRect(0,0,w,h);
+            ctx.font=`${fs}px "Share Tech Mono","Courier New",monospace`;
+            ctx.textBaseline='top';
+            
+            for (let y=0;y<lines.length;y++) {
+                const line=lines[y], lc=colors[y]||[];
+                for (let x=0;x<line.length;x++) {
+                    if (line[x]!==' ') {
+                        ctx.fillStyle=ANSI_COLORS[lc[x]||7].hex;
+                        ctx.fillText(line[x],x*cw,y*ch+2);
+                    }
+                }
+            }
+            if (opts.scanlines) {
+                ctx.fillStyle='rgba(0,0,0,0.12)';
+                for (let y=0;y<h/sc;y+=2) ctx.fillRect(0,y,w/sc,1);
+            }
+            return canvas.toDataURL('image/png');
+        }
+        
+        function exportEditorPNG() {
+            const data = {
+                width: editorState.width,
+                height: editorState.height,
+                cells: editorState.grid.map(r=>r.map(c=>({char:c.char,fg:c.fg,bg:c.bg})))
+            };
+            const png = renderToPNG(data, {
+                scale: +document.getElementById('editorPngScale').value,
+                fontSize: +document.getElementById('editorFontSize').value,
+                scanlines: document.getElementById('editorScanlines').checked,
+                glow: document.getElementById('editorGlow').checked
+            });
+            currentPngData=png; currentPngName='ansi-art.png';
+            showPngPreview(png);
+        }
+        
+        function exportImagePNG() {
+            if (!imageState.data) { showNotification('Convert image first'); return; }
+            const png = renderToPNG(imageState.data, {
+                scale: +document.getElementById('imagePngScale').value,
+                fontSize: +document.getElementById('imageFontSize').value
+            });
+            currentPngData=png; currentPngName='image-ansi.png';
+            showPngPreview(png);
+        }
+        
+        function exportBannerPNG() {
+            const text=document.getElementById('bannerInput').value.toUpperCase();
+            const font=FONTS[document.getElementById('bannerFont').value];
+            const grad=document.getElementById('bannerGradient').checked;
+            if (!font) return;
+            
+            const lines=Array(font.height).fill(''), colors=[];
+            for (let i=0;i<font.height;i++) colors[i]=[];
+            const rainbow=[9,11,10,14,12,13];
+            
+            for (const ch of text) {
+                const def=font.chars[ch]||font.chars[' '];
+                if (def) {
+                    for (let i=0;i<font.height;i++) {
+                        const cl=def[i]||'', sx=lines[i].length;
+                        lines[i]+=cl;
+                        for (let j=0;j<cl.length;j++) {
+                            colors[i].push(grad?rainbow[Math.floor((sx+j)/7)%rainbow.length]:bannerColor);
+                        }
+                    }
+                }
+            }
+            
+            const png = renderTextToPNG(lines, colors, {
+                scale: +document.getElementById('bannerPngScale').value,
+                fontSize: +document.getElementById('bannerFontSize').value,
+                scanlines: document.getElementById('bannerScanlines').checked
+            });
+            currentPngData=png; currentPngName='banner.png';
+            showPngPreview(png);
+        }
+        
+        function showPngPreview(url) {
+            document.getElementById('pngPreview').src=url;
+            document.getElementById('pngModal').classList.add('active');
+        }
+        
+        function closeModal() { document.getElementById('pngModal').classList.remove('active'); }
+        
+        function downloadPreviewedPNG() {
+            if (currentPngData) {
+                const a=document.createElement('a');
+                a.download=currentPngName; a.href=currentPngData;
+                a.click();
+            }
+            closeModal();
+        }
+        
+        // Image converter
+        document.getElementById('imageInput').onchange = (e) => {
+            const f=e.target.files[0];
+            if (f) {
+                const r=new FileReader();
+                r.onload=(ev)=>{document.getElementById('originalImage').src=ev.target.result;};
+                r.readAsDataURL(f);
+            }
+        };
+        
+        document.getElementById('imageWidth').oninput = (e) => {
+            document.getElementById('imageWidthVal').textContent=e.target.value;
+        };
+        
+        function findClosestColor(r,g,b) {
+            let min=Infinity, c=0;
+            for (let i=0;i<ANSI_COLORS.length;i++) {
+                const d=Math.sqrt((r-ANSI_COLORS[i].r)**2+(g-ANSI_COLORS[i].g)**2+(b-ANSI_COLORS[i].b)**2);
+                if (d<min) { min=d; c=i; }
+            }
+            return c;
+        }
+        
+        function convertImage() {
+            const img=document.getElementById('originalImage');
+            if (!img.src) { showNotification('Upload image first'); return; }
+            
+            const canvas=document.getElementById('hiddenCanvas'), ctx=canvas.getContext('2d');
+            const tw=+document.getElementById('imageWidth').value;
+            const th=Math.floor(tw*(img.naturalHeight/img.naturalWidth)*0.5);
+            canvas.width=tw; canvas.height=th;
+            ctx.drawImage(img,0,0,tw,th);
+            
+            const id=ctx.getImageData(0,0,tw,th), px=id.data;
+            const cs=CHAR_SETS[document.getElementById('imageCharSet').value];
+            const color=document.getElementById('imageColor').checked;
+            const inv=document.getElementById('imageInvert').checked;
+            const dith=document.getElementById('imageDither').checked;
+            
+            let ansi='', html='', lc=-1;
+            imageState.data={width:tw,height:th,cells:[]};
+            
+            const err=[]; for(let i=0;i<th;i++){err[i]=[];imageState.data.cells[i]=[];for(let j=0;j<tw;j++)err[i][j]={r:0,g:0,b:0};}
+            
+            for (let y=0;y<th;y++) {
+                for (let x=0;x<tw;x++) {
+                    const i=(y*tw+x)*4;
+                    let r=px[i]+(dith?err[y][x].r:0);
+                    let g=px[i+1]+(dith?err[y][x].g:0);
+                    let b=px[i+2]+(dith?err[y][x].b:0);
+                    r=Math.max(0,Math.min(255,r));
+                    g=Math.max(0,Math.min(255,g));
+                    b=Math.max(0,Math.min(255,b));
+                    if (inv) { r=255-r; g=255-g; b=255-b; }
+                    
+                    const br=(0.299*r+0.587*g+0.114*b)/255;
+                    const ch=cs[Math.floor(br*(cs.length-1))];
+                    let ci=7;
+                    
+                    if (color) {
+                        ci=findClosestColor(r,g,b);
+                        const ac=ANSI_COLORS[ci];
+                        if (dith) {
+                            const er=r-ac.r, eg=g-ac.g, eb=b-ac.b;
+                            if (x+1<tw) { err[y][x+1].r+=er*7/16; err[y][x+1].g+=eg*7/16; err[y][x+1].b+=eb*7/16; }
+                            if (y+1<th) {
+                                if (x>0) { err[y+1][x-1].r+=er*3/16; err[y+1][x-1].g+=eg*3/16; err[y+1][x-1].b+=eb*3/16; }
+                                err[y+1][x].r+=er*5/16; err[y+1][x].g+=eg*5/16; err[y+1][x].b+=eb*5/16;
+                                if (x+1<tw) { err[y+1][x+1].r+=er/16; err[y+1][x+1].g+=eg/16; err[y+1][x+1].b+=eb/16; }
+                            }
+                        }
+                        if (ci!==lc) { ansi+=`\x1b[${getAnsiCode(ci,true)}m`; lc=ci; }
+                        html+=`<span style="color:${ac.hex}">${ch===' '?'&nbsp;':ch}</span>`;
+                    } else {
+                        html+=ch===' '?'&nbsp;':ch;
+                    }
+                    ansi+=ch;
+                    imageState.data.cells[y][x]={char:ch,fg:ci,bg:0};
+                }
+                ansi+='\x1b[0m\n'; html+='\n'; lc=-1;
+            }
+            
+            document.getElementById('imageAnsiOutput').innerHTML=html;
+            document.getElementById('imageTextOutput').value=ansi;
+            showNotification('Converted');
+        }
+        
+        function copyImageOutput() {
+            document.getElementById('imageTextOutput').select();
+            document.execCommand('copy');
+            showNotification('Copied');
+        }
+        
+        function downloadImageFile() {
+            downloadTextFile(document.getElementById('imageTextOutput').value,'image-ansi.ans');
+        }
+        
+        // Banner
+        function selectBannerColor(i) {
+            bannerColor=i;
+            document.querySelectorAll('#bannerColorPalette .color-btn').forEach((b,idx)=>b.classList.toggle('selected',idx===i));
+            generateBanner();
+        }
+        
+        function generateBanner() {
+            const text=document.getElementById('bannerInput').value.toUpperCase();
+            const font=FONTS[document.getElementById('bannerFont').value];
+            const grad=document.getElementById('bannerGradient').checked;
+            if (!font) return;
+            
+            const lines=Array(font.height).fill('');
+            for (const ch of text) {
+                const def=font.chars[ch]||font.chars[' '];
+                if (def) for (let i=0;i<font.height;i++) lines[i]+=def[i]||'';
+            }
+            
+            let html='', ansi='';
+            const rainbow=[9,11,10,14,12,13];
+            
+            for (let i=0;i<lines.length;i++) {
+                for (let j=0;j<lines[i].length;j++) {
+                    const c=grad?rainbow[Math.floor(j/7)%rainbow.length]:bannerColor;
+                    html+=`<span style="color:${ANSI_COLORS[c].hex}">${lines[i][j]}</span>`;
+                    ansi+=`\x1b[${getAnsiCode(c,true)}m${lines[i][j]}`;
+                }
+                html+='\n'; ansi+='\x1b[0m\n';
+            }
+            
+            document.getElementById('bannerOutput').innerHTML=html;
+            document.getElementById('bannerTextOutput').value=ansi;
+        }
+        
+        function copyBannerOutput() {
+            document.getElementById('bannerTextOutput').select();
+            document.execCommand('copy');
+            showNotification('Copied');
+        }
+        
+        function downloadBannerFile() {
+            downloadTextFile(document.getElementById('bannerTextOutput').value,'banner.ans');
+        }
+        
+        function downloadTextFile(content,name) {
+            const a=document.createElement('a');
+            a.href=URL.createObjectURL(new Blob([content],{type:'text/plain'}));
+            a.download=name; a.click();
+            URL.revokeObjectURL(a.href);
+        }
+        
+        function showNotification(msg) {
+            const ex=document.querySelector('.notification');
+            if (ex) ex.remove();
+            const n=document.createElement('div');
+            n.className='notification'; n.textContent=msg;
+            document.body.appendChild(n);
+            setTimeout(()=>{ n.style.opacity='0'; n.style.transition='opacity 0.3s'; setTimeout(()=>n.remove(),300); },2000);
+        }
+        
+        document.onkeydown=(e)=>{if(e.key==='Escape')closeModal();};
+        document.getElementById('pngModal').onclick=(e)=>{if(e.target.id==='pngModal')closeModal();};
+        document.getElementById('bannerInput').oninput=generateBanner;
+        document.getElementById('bannerFont').onchange=generateBanner;
+        document.getElementById('bannerGradient').onchange=generateBanner;
+        
+        window.onload=function(){ initEditor(); generateBanner(); };
+    </script>
+</body>
+</html>
